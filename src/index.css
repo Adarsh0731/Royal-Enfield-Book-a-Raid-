@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  /* Editorial Palette */
+  --color-paper: #FAF9F6;
+  --color-ink: #1a1a1a;
+  --color-brand-red: #D21F3C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .editorial-pill {
+    @apply border border-ink px-6 py-2 rounded-full uppercase text-[10px] font-bold tracking-widest transition-all duration-300 hover:bg-ink hover:text-white;
+  }
+
+  .vertical-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
